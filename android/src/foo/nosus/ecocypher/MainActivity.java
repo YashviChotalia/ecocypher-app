@@ -69,7 +69,7 @@ public class MainActivity extends Activity {
             showMessage("Android System WebView is unavailable or updating.\n\nPlease update \"Android System WebView\" and \"Chrome\" from the Play Store, then reopen EcoCypher.\n\n" + t);
             return;
         }
-        web.setBackgroundColor(Color.parseColor("#FAF6EA"));
+        web.setBackgroundColor(Color.parseColor("#F8FAF9"));
         setContentView(web);
 
         WebSettings s = web.getSettings();
@@ -113,8 +113,8 @@ public class MainActivity extends Activity {
         tv.setText(msg);
         tv.setTextSize(16);
         tv.setPadding(48, 96, 48, 48);
-        tv.setTextColor(Color.parseColor("#1B2B22"));
-        tv.setBackgroundColor(Color.parseColor("#FAF6EA"));
+        tv.setTextColor(Color.parseColor("#0F172A"));
+        tv.setBackgroundColor(Color.parseColor("#F8FAF9"));
         setContentView(tv);
     }
 

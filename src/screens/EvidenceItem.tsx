@@ -122,7 +122,7 @@ export function EvidenceItem({ id }: { id: string }) {
       <details className="more">
         <summary>QR code for reports</summary>
         <div className="row" style={{ gap: 16, marginTop: 12 }}>
-          <div className="qr"><QRCodeSVG value={`${location.origin}/verify/${e.ref}`} size={120} fgColor="#24352D" level="M" /></div>
+          <div className="qr"><QRCodeSVG value={`${location.origin}/verify/${e.ref}`} size={120} fgColor="#0F172A" level="M" /></div>
           <p className="muted small" style={{ maxWidth: '34ch' }}>Scanning it opens this evidence and re-runs the fingerprint check.</p>
         </div>
       </details>

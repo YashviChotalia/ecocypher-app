@@ -14,7 +14,7 @@ function apply() {
   document.querySelectorAll('meta[name="theme-color"]').forEach((m) => m.remove());
   const meta = document.createElement('meta');
   meta.name = 'theme-color';
-  meta.content = dark ? '#0F1A15' : '#FAF6EA';
+  meta.content = dark ? '#0F172A' : '#F8FAF9';
   document.head.appendChild(meta);
 }
 apply();

@@ -54,23 +54,15 @@ function Shell() {
 
   return (
     <div className="app">
-      <aside className="sidebar" aria-label="Main">
-        <a className="brand" href={href({ name: 'dashboard' })}>
-          <img src="/logo.svg" alt="" width={36} height={36} />
-          <span><b>EcoCypher</b><small>{active?.company.name}</small></span>
-        </a>
-        {NAV.map((n) => <a key={n.label} className="side-link" href={href(n.route)} aria-current={current(n)}><n.Icon aria-hidden /> {n.label}</a>)}
-        <div className="spacer" />
-        {repo.mode === 'demo' && <p className="demo-note">Demo workspace</p>}
-        <a className="side-link" href={href({ name: 'settings' })} aria-current={route.name === 'settings' ? 'page' : undefined}><SettingsIcon aria-hidden /> Settings</a>
-      </aside>
-
       <header className="topbar">
         <a className="brand" href={href({ name: 'dashboard' })}>
           <img src="/logo.svg" alt="" width={32} height={32} />
           <span><b>EcoCypher</b><small>{active?.company.name}</small></span>
         </a>
-        <a className="icon-btn" href={href({ name: 'settings' })} aria-label="Settings" aria-current={route.name === 'settings' ? 'page' : undefined}><SettingsIcon aria-hidden /></a>
+        <span className="topbar-actions">
+          {repo.mode === 'demo' && <span className="demo-chip">Demo workspace</span>}
+          <a className="icon-btn" href={href({ name: 'settings' })} aria-label="Settings" aria-current={route.name === 'settings' ? 'page' : undefined}><SettingsIcon aria-hidden /></a>
+        </span>
       </header>
 
       <main className="content" id="main">{screen}</main>

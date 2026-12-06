@@ -97,8 +97,8 @@ export function Dashboard() {
             unit="tCO₂e"
             data={stats.monthly}
             series={[
-              { key: 's2', label: 'Scope 2', color: '#1F7A55', darkColor: '#3A9A70' },
-              { key: 's1', label: 'Scope 1', color: '#C08A22', darkColor: '#B88A2E' },
+              { key: 's2', label: 'Scope 2', color: '#0F766E', darkColor: '#10B981' },
+              { key: 's1', label: 'Scope 1', color: '#0EA5E9', darkColor: '#38BDF8' },
             ]}
           />
         </section>
