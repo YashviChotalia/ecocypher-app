@@ -1,4 +1,4 @@
-import { ArrowLeft, Download, ShieldAlert, ShieldCheck, ShieldQuestion, Trash2 } from 'lucide-react';
+import { ArrowLeft, Download, ExternalLink, ShieldAlert, ShieldCheck, ShieldQuestion, Trash2 } from 'lucide-react';
 import { QRCodeSVG } from 'qrcode.react';
 import { useState } from 'react';
 import { AnchorChip, KIND_LABEL, Loading, StatusChip, copyText, toast } from '../components/ui';
@@ -6,6 +6,7 @@ import { repo } from '../lib/data';
 import { fmtBytes, fmtDate, fmtINR, fmtNum } from '../lib/format';
 import { refresh, useIntegrity, useWorkspaceData } from '../lib/hooks';
 import { shortHash } from '../lib/hash';
+import { APP_SITE_URL, certificateUrl } from '../lib/mrv';
 import { href, navigate } from '../lib/router';
 import { useCompany, useSession } from '../lib/session';
 
@@ -119,13 +120,26 @@ export function EvidenceItem({ id }: { id: string }) {
         {can('admin') && <button className="link-btn quiet-link" disabled={busy} onClick={() => void remove()}><Trash2 size={15} aria-hidden /> Delete</button>}
       </div>
 
-      <details className="more">
-        <summary>QR code for reports</summary>
-        <div className="row" style={{ gap: 16, marginTop: 12 }}>
-          <div className="qr"><QRCodeSVG value={`${location.origin}/verify/${e.ref}`} size={120} fgColor="#0F172A" level="M" /></div>
-          <p className="muted small" style={{ maxWidth: '34ch' }}>Scanning it opens this evidence and re-runs the fingerprint check.</p>
-        </div>
-      </details>
+      {e.kind === 'mrv' ? (
+        <details className="more" open>
+          <summary>Evidence certificate</summary>
+          <div className="row" style={{ gap: 16, marginTop: 12, alignItems: 'center' }}>
+            <div className="qr"><QRCodeSVG value={certificateUrl(e.ref)} size={120} fgColor="#0F172A" level="M" /></div>
+            <div style={{ display: 'grid', gap: 8, maxWidth: '36ch' }}>
+              <p className="muted small" style={{ margin: 0 }}>Scanning it opens the EcoCypher evidence certificate for {e.ref} on the public website and re-runs the integrity check.</p>
+              <button className="btn btn-ghost" onClick={() => window.open(certificateUrl(e.ref), '_blank', 'noopener')}><ExternalLink aria-hidden /> Open certificate</button>
+            </div>
+          </div>
+        </details>
+      ) : (
+        <details className="more">
+          <summary>QR code for reports</summary>
+          <div className="row" style={{ gap: 16, marginTop: 12 }}>
+            <div className="qr"><QRCodeSVG value={`${APP_SITE_URL}/verify/${encodeURIComponent(e.ref)}`} size={120} fgColor="#0F172A" level="M" /></div>
+            <p className="muted small" style={{ maxWidth: '34ch', margin: 0 }}>Opens this evidence in the EcoCypher ESG workspace. Only people with access to this workspace can see it; there is no public certificate for uploaded documents.</p>
+          </div>
+        </details>
+      )}
     </div>
   );
 }

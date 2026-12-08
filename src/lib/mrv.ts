@@ -27,6 +27,12 @@ const SAMPLES: MrvRecord[] = [
   },
 ];
 
+/** Public EcoCypher website. Certificates live at /verify/<evidence id> there. */
+export const IMPACT_SITE_URL = ((import.meta.env.VITE_IMPACT_SITE_URL as string | undefined) || 'https://impact-eosin.vercel.app').replace(/\/+$/, '');
+/** Public address of this workspace app (the APK serves it from an internal host nobody else can reach). */
+export const APP_SITE_URL = ((import.meta.env.VITE_PUBLIC_APP_URL as string | undefined) || 'https://ecocypher-app.vercel.app').replace(/\/+$/, '');
+export const certificateUrl = (evidenceId: string) => `${IMPACT_SITE_URL}/verify/${encodeURIComponent(evidenceId)}`;
+
 const API_KEY = 'ecocypher-impact-api';
 export const getImpactApi = () => { try { return localStorage.getItem(API_KEY) ?? ''; } catch { return ''; } };
 export const setImpactApi = (v: string) => { try { localStorage.setItem(API_KEY, v.trim().replace(/\/+$/, '')); } catch { /* ignore */ } };
