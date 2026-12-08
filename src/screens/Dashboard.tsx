@@ -47,7 +47,7 @@ export function Dashboard() {
     <>
       <header className="page-header">
         <div>
-          <p className="muted">{greeting()}{first && first !== 'Demo' ? `, ${first}` : ''}</p>
+          <p className="muted">{greeting()}{first && first !== 'Demo' && first !== 'ESG' ? `, ${first}` : ''}</p>
           <h1 className="page-title">{m.company.name}</h1>
         </div>
         {years.all.length > 0 && (

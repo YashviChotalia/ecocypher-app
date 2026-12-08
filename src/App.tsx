@@ -1,7 +1,6 @@
 import { BarChart3, Database, Zap, FileCheck2, FileText, FolderLock, Settings as SettingsIcon } from 'lucide-react';
 import { useEffect } from 'react';
 import { ToastHost } from './components/ui';
-import { repo } from './lib/data';
 import { href, useRoute, type Route } from './lib/router';
 import { SessionProvider, useSession } from './lib/session';
 import { useTheme } from './lib/theme';
@@ -60,7 +59,6 @@ function Shell() {
           <span><b>EcoCypher</b><small>{active?.company.name}</small></span>
         </a>
         <span className="topbar-actions">
-          {repo.mode === 'demo' && <span className="demo-chip">Demo workspace</span>}
           <a className="icon-btn" href={href({ name: 'settings' })} aria-label="Settings" aria-current={route.name === 'settings' ? 'page' : undefined}><SettingsIcon aria-hidden /></a>
         </span>
       </header>

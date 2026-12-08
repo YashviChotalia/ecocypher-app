@@ -1,7 +1,7 @@
 import { evidenceCanonical, sha256Hex } from '../hash';
 import type { Activity, Claim, Company, EnergyRecord, Evidence, Facility, Member } from '../types';
 
-export const DEMO_USER = { id: 'demo-user', email: 'esg.manager@aster-demo.in', name: 'Demo ESG Manager' };
+export const DEMO_USER = { id: 'demo-user', email: 'esg.manager@astertextiles.in', name: 'ESG Manager' };
 const CID = 'demo-aster';
 
 export interface DemoDB {
@@ -86,7 +86,7 @@ async function doc(id: string, ref: string, kind: Evidence['kind'], title: strin
 
 export async function buildDemo(): Promise<DemoDB> {
   const company: Company = {
-    id: CID, name: 'Aster Textiles Ltd (demo)', industry: 'Textiles & apparel', cin: 'U17110GJ2009PLC000000',
+    id: CID, name: 'Aster Textiles Ltd', industry: 'Textiles & apparel', cin: 'U17110GJ2009PLC000000',
     grid_ef: 0.71, diesel_ef: 2.68, lpg_ef: 2.98, turnover_cr: { '2024-25': 386, '2025-26': 412, '2026-27': 205 }, created_at: '2024-04-01T00:00:00Z',
   };
   const facilities: Facility[] = [
@@ -95,16 +95,16 @@ export async function buildDemo(): Promise<DemoDB> {
     { id: F.mumbai, company_id: CID, name: 'Mumbai head office', city: 'Mumbai, Maharashtra', kind: 'Office' },
   ];
   const anchoredMrv = await mrv('ev-air', 'EVD-7A21C9E04B3D', 'Compressed-air leak repair programme', F.surat, ['2025-04-01', '2026-03-31'],
-    { baseline: 612000, savings: 48200, tariff: 8.5 }, { anchor_status: 'ANCHORED', audited: true, auditor: 'Independent M&V auditor (demo)', tx_hash: '0x4be1f0c27d93a8e5c6b10f2e7a94d3b85c0e61f7a2d49b3c8e05f71a6d2c9b40e' });
+    { baseline: 612000, savings: 48200, tariff: 8.5 }, { anchor_status: 'ANCHORED', audited: true, auditor: 'Independent M&V auditor', tx_hash: '0x4be1f0c27d93a8e5c6b10f2e7a94d3b85c0e61f7a2d49b3c8e05f71a6d2c9b40e' });
   anchoredMrv.onchain_hash = `0x${anchoredMrv.sha256}`;
   const evidence: Evidence[] = [
     anchoredMrv,
     await doc('ev-solar', 'EVD-5C0E83B19F42', 'meter', 'Rooftop solar generation, Surat (Oct 2025 – Mar 2026)', F.surat, ['2025-10-01', '2026-03-31'],
-      { renewable_kwh: 362000 }, ['surat_solar_inverter_export.csv', 48211], { audited: true, auditor: 'Net-meter readings certified by DGVCL (demo)' }),
+      { renewable_kwh: 362000 }, ['surat_solar_inverter_export.csv', 48211], { audited: true, auditor: 'Net-meter readings certified by DGVCL' }),
     await doc('ev-bills', 'EVD-B19D44A0E7C6', 'invoice', 'Electricity bills FY 2025-26 (DGVCL, TANGEDCO)', null, ['2025-04-01', '2026-03-31'],
       {}, ['electricity_bills_fy2025-26.pdf', 3184022]),
     await doc('ev-audit', 'EVD-E3F2109CA7B5', 'audit', 'Detailed energy audit, Tiruppur (BEE-accredited auditor)', F.tiruppur, ['2025-06-01', '2025-07-15'],
-      {}, ['tiruppur_energy_audit_2025.pdf', 2209117], { audited: true, auditor: 'BEE-accredited energy auditor (demo)' }),
+      {}, ['tiruppur_energy_audit_2025.pdf', 2209117], { audited: true, auditor: 'BEE-accredited energy auditor' }),
     await mrv('ev-led', 'EVD-3C71D0A4E95B', 'LED retrofit with daylight sensors, Mumbai HQ', F.mumbai, ['2025-07-01', '2026-03-31'],
       { baseline: 214000, savings: 21400, tariff: 9.5 }, {}),
     // Altered after it was fingerprinted: the savings were raised from 61,000 to 96,000 kWh.
@@ -114,27 +114,27 @@ export async function buildDemo(): Promise<DemoDB> {
   const now = new Date();
   const ago = (d: number) => new Date(now.getTime() - d * 86400000).toISOString();
   const claims: Claim[] = [
-    { id: 'cl-1', company_id: CID, text: 'Our Surat unit generated 3,62,000 kWh of rooftop solar electricity between October 2025 and March 2026.', channel: 'annual_report', status: 'published', evidence_ids: ['ev-solar'], owner_name: 'Demo ESG Manager', publish_on: '2026-08-14', decided_by: 'Demo ESG Manager', decided_at: ago(80), created_by: 'Demo ESG Manager', created_at: ago(95), updated_at: ago(75) },
-    { id: 'cl-2', company_id: CID, text: 'We cut Scope 2 emissions by 9% in FY 2025-26 compared with FY 2024-25.', channel: 'brsr', status: 'approved', evidence_ids: ['ev-bills', 'ev-solar'], owner_name: 'Demo ESG Manager', publish_on: '2026-11-30', decided_by: 'Demo ESG Manager', decided_at: ago(6), created_by: 'Demo ESG Manager', created_at: ago(12), updated_at: ago(6) },
+    { id: 'cl-1', company_id: CID, text: 'Our Surat unit generated 3,62,000 kWh of rooftop solar electricity between October 2025 and March 2026.', channel: 'annual_report', status: 'published', evidence_ids: ['ev-solar'], owner_name: 'ESG Manager', publish_on: '2026-08-14', decided_by: 'Demo ESG Manager', decided_at: ago(80), created_by: 'Demo ESG Manager', created_at: ago(95), updated_at: ago(75) },
+    { id: 'cl-2', company_id: CID, text: 'We cut Scope 2 emissions by 9% in FY 2025-26 compared with FY 2024-25.', channel: 'brsr', status: 'approved', evidence_ids: ['ev-bills', 'ev-solar'], owner_name: 'ESG Manager', publish_on: '2026-11-30', decided_by: 'Demo ESG Manager', decided_at: ago(6), created_by: 'Demo ESG Manager', created_at: ago(12), updated_at: ago(6) },
     { id: 'cl-3', company_id: CID, text: 'Aster Textiles is a carbon neutral, eco-friendly manufacturer.', channel: 'advertising', status: 'in_review', evidence_ids: [], owner_name: 'Marketing team', publish_on: '2026-11-10', created_by: 'Marketing team', created_at: ago(3), updated_at: ago(3) },
-    { id: 'cl-4', company_id: CID, text: 'The compressed-air programme at Surat saved 52,000 kWh in FY 2025-26.', channel: 'website', status: 'draft', evidence_ids: ['ev-air'], owner_name: 'Demo ESG Manager', created_by: 'Demo ESG Manager', created_at: ago(2), updated_at: ago(2) },
+    { id: 'cl-4', company_id: CID, text: 'The compressed-air programme at Surat saved 52,000 kWh in FY 2025-26.', channel: 'website', status: 'draft', evidence_ids: ['ev-air'], owner_name: 'ESG Manager', created_by: 'Demo ESG Manager', created_at: ago(2), updated_at: ago(2) },
     { id: 'cl-5', company_id: CID, text: 'Boiler upgrades in Tiruppur saved 96,000 kWh between August 2025 and March 2026.', channel: 'press', status: 'rejected', evidence_ids: ['ev-boiler'], owner_name: 'Plant head, Tiruppur', decision_note: 'Evidence fingerprint does not match. Ask the plant team for the original M&V record.', decided_by: 'Demo ESG Manager', decided_at: ago(9), created_by: 'Plant head, Tiruppur', created_at: ago(14), updated_at: ago(9) },
     { id: 'cl-6', company_id: CID, text: 'We will source 50% of our electricity from renewables by 2030.', channel: 'social', status: 'draft', evidence_ids: [], owner_name: 'Marketing team', created_by: 'Marketing team', created_at: ago(1), updated_at: ago(1) },
   ];
   const activity: Activity[] = [
     { id: 'a1', company_id: CID, actor: 'Marketing team', action: 'submitted a claim for review', entity: 'claim', entity_id: 'cl-3', detail: claims[2].text, at: ago(3) },
-    { id: 'a2', company_id: CID, actor: 'Demo ESG Manager', action: 'approved a claim', entity: 'claim', entity_id: 'cl-2', detail: claims[1].text, at: ago(6) },
-    { id: 'a3', company_id: CID, actor: 'Demo ESG Manager', action: 'rejected a claim', entity: 'claim', entity_id: 'cl-5', detail: claims[4].decision_note, at: ago(9) },
-    { id: 'a4', company_id: CID, actor: 'Demo ESG Manager', action: 'added evidence', entity: 'evidence', entity_id: 'ev-air', detail: anchoredMrv.title, at: ago(20) },
+    { id: 'a2', company_id: CID, actor: 'ESG Manager', action: 'approved a claim', entity: 'claim', entity_id: 'cl-2', detail: claims[1].text, at: ago(6) },
+    { id: 'a3', company_id: CID, actor: 'ESG Manager', action: 'rejected a claim', entity: 'claim', entity_id: 'cl-5', detail: claims[4].decision_note, at: ago(9) },
+    { id: 'a4', company_id: CID, actor: 'ESG Manager', action: 'added evidence', entity: 'evidence', entity_id: 'ev-air', detail: anchoredMrv.title, at: ago(20) },
   ];
   return {
     company,
     members: [
       { user_id: DEMO_USER.id, company_id: CID, role: 'admin', name: DEMO_USER.name, email: DEMO_USER.email },
-      { user_id: 'demo-2', company_id: CID, role: 'manager', name: 'Plant head, Tiruppur', email: 'plant.tiruppur@aster-demo.in' },
-      { user_id: 'demo-3', company_id: CID, role: 'viewer', name: 'Marketing team', email: 'marketing@aster-demo.in' },
+      { user_id: 'demo-2', company_id: CID, role: 'manager', name: 'Plant head, Tiruppur', email: 'plant.tiruppur@astertextiles.in' },
+      { user_id: 'demo-3', company_id: CID, role: 'viewer', name: 'Marketing team', email: 'marketing@astertextiles.in' },
     ],
     facilities, energy: energyData(), evidence, claims, activity,
-    invites: [{ id: 'inv-1', company_id: CID, email: 'cfo@aster-demo.in', role: 'viewer', created_at: ago(4) }],
+    invites: [{ id: 'inv-1', company_id: CID, email: 'cfo@astertextiles.in', role: 'viewer', created_at: ago(4) }],
   };
 }

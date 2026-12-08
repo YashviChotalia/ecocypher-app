@@ -40,9 +40,9 @@ export function Settings() {
       <IntegrationsCard />
       {repo.mode === 'demo' && (
         <section className="card stack">
-          <div className="section-title"><h2>Demo workspace</h2></div>
-          <p className="muted small">You are using a sample company stored only in this browser. Deploy with Supabase settings to use it with your team (see the README).</p>
-          <button className="btn btn-danger" onClick={() => { resetDemo(); location.reload(); }}><RotateCcw aria-hidden /> Reset demo data</button>
+          <div className="section-title"><h2>Local workspace</h2></div>
+          <p className="muted small">This workspace is stored only in this browser. Deploy with Supabase settings to use it with your team (see the README).</p>
+          <button className="btn btn-danger" onClick={() => { resetDemo(); location.reload(); }}><RotateCcw aria-hidden /> Reset workspace data</button>
         </section>
       )}
     </>
@@ -173,7 +173,7 @@ function IntegrationsCard() {
   return (
     <form className="card stack" onSubmit={(e) => { e.preventDefault(); setImpactApi(url); toast(url ? 'Impact API saved' : 'Impact API removed'); }}>
       <div className="section-title"><h2>EcoCypher impact platform</h2></div>
-      <p className="muted small">To import live MRV records by QR code, enter your impact API address (https). Without it, sample records are available.</p>
+      <p className="muted small">To import live MRV records by QR code, enter your impact API address (https). Without it, the built-in records are available.</p>
       <label className="field" htmlFor="impact-api">Impact API address<input id="impact-api" className="input" inputMode="url" placeholder="https://impact-api.example.com" value={url} onChange={(e) => setUrl(e.target.value)} /></label>
       <button className="btn btn-ghost" type="submit">Save</button>
     </form>

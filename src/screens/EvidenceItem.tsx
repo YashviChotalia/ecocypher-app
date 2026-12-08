@@ -38,7 +38,7 @@ export function EvidenceItem({ id }: { id: string }) {
     if (!e.file_path) return;
     const url = await repo.fileUrl(e.file_path);
     if (url) window.open(url, '_blank', 'noopener');
-    else toast('The file is only stored as a fingerprint in the demo workspace.');
+    else toast('The file is only stored as a fingerprint in this workspace.');
   };
   const remove = async () => {
     setBusy(true);

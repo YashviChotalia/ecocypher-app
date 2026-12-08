@@ -229,7 +229,7 @@ export function Microgrid() {
             {runs.map((r) => (
               <li key={r.id}>
                 <button onClick={() => { setRun(r); window.scrollTo({ top: 0, behavior: 'smooth' }); }} aria-current={run?.id === r.id ? 'true' : undefined}>
-                  <span>{fmtDateTime(r.created_at)}<small>{r.input === 'csv' ? r.file ?? 'CSV' : r.input === 'form' ? 'Manual' : 'Sample'}</small></span>
+                  <span>{fmtDateTime(r.created_at)}<small>{r.input === 'csv' ? r.file ?? 'CSV' : r.input === 'form' ? 'Manual' : 'Built-in'}</small></span>
                   <span className={r.result.summary.overload_hours ? 'bad' : ''}>{fmtNum(r.result.summary.peak_kw, 0)} kW</span>
                 </button>
               </li>
@@ -260,7 +260,7 @@ export function Microgrid() {
         <div className="segmented seg-full" role="group" aria-label="Telemetry source">
           {(['sample', 'csv', 'form'] as InputMode[]).map((m) => (
             <button key={m} aria-pressed={mode === m} onClick={() => { setMode(m); setError(null); }}>
-              {m === 'sample' ? 'Sample' : m === 'csv' ? 'CSV' : 'Manual'}
+              {m === 'sample' ? 'Built-in' : m === 'csv' ? 'CSV' : 'Manual'}
             </button>
           ))}
         </div>

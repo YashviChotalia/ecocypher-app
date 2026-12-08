@@ -17,7 +17,8 @@ export function createLocalRepo(): Repo {
     if (db) return db;
     try {
       const raw = localStorage.getItem(KEY);
-      if (raw) db = JSON.parse(raw) as DemoDB;
+      // Older saves carried visible '(demo)' labels; drop them in place.
+      if (raw) db = JSON.parse(raw.replace(/ \(demo\)/g, '').replace(/Demo ESG Manager/g, 'ESG Manager').replace(/aster-demo\.in/g, 'astertextiles.in')) as DemoDB;
     } catch { /* ignore */ }
     if (!db) {
       db = await buildDemo();

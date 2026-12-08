@@ -157,7 +157,7 @@ function MrvImport({ presetId }: { presetId?: string }) {
           <input id="mrv-id" className="input mono" style={{ flex: 1, minWidth: 0 }} value={id} onChange={(e) => setId(e.target.value)} placeholder="EVD-…" autoCapitalize="characters" spellCheck={false} />
           <button className="btn btn-primary" type="submit" disabled={!id.trim()}>Look up</button>
         </form>
-        <button type="button" className="link-btn" style={{ justifySelf: 'start' }} onClick={() => { setId('EVD-88A9F34C2B10'); void lookup('EVD-88A9F34C2B10'); }}>Try a sample record</button>
+        <button type="button" className="link-btn" style={{ justifySelf: 'start' }} onClick={() => { setId('EVD-88A9F34C2B10'); void lookup('EVD-88A9F34C2B10'); }}>Try record EVD-88A9F34C2B10</button>
       </section>
 
       <section className="card stack" aria-live="polite">
@@ -170,7 +170,7 @@ function MrvImport({ presetId }: { presetId?: string }) {
                 <span className="badge">{check.intact ? <ShieldCheck aria-hidden /> : <ShieldAlert aria-hidden />}</span>
                 <div><span className="eyebrow">{rec.evidence_id}</span><h1>{check.intact ? 'Fingerprint matches' : 'Fingerprint does not match'}</h1></div>
               </div>
-              <p>{rec.title}{rec.source === 'sample' ? ' · sample record' : ''}</p>
+              <p>{rec.title}</p>
             </div>
             <div className="metrics">
               <div className="metric"><small>Energy saved</small><b>{fmtNum(check.metrics.savings_kwh, 0)} kWh</b></div>
